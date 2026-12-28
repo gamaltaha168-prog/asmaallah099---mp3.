@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أسماء الله الحسنى">
+<meta name="theme-color" content="#0d2630">
+<title>أسماء الله الحسنى - 3 حلقات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230d2630' stroke='%23e5b34b' stroke-width='4'/%3E%3Ctext x='50' y='65' font-size='46' text-anchor='middle' fill='%23ffe08a'%3E%EF%B7%B2%3C/text%3E%3C/svg%3E">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Amiri', 'Traditional Arabic', system-ui, sans-serif;
+  height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between;
+  background: radial-gradient(circle at 50% 45%, #18424d 0%, #0d2630 55%, #06141a 100%);
+  color: #fff; position: relative; padding: 10px 0 12px;
+}
+.light-rays {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-conic-gradient(from 0deg at 50% 56%, rgba(255, 220, 140, 0.05) 0deg 10deg, transparent 10deg 20deg);
+}
+.top-nav {
+  position: relative; z-index: 15; width: 92%; max-width: 420px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.menu-btn, .reset-gold-btn {
+  font-family: system-ui, sans-serif;
+  background: rgba(14, 38, 46, 0.9); border: 1px solid rgba(235, 190, 95, 0.55);
+  color: #ffe49e; padding: 6px 12px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.top-subtitle {
+  font-size: 14px; color: #f5d27a; font-weight: 700;
+  padding: 2px 14px; border-bottom: 1px solid rgba(245, 210, 122, 0.45);
+}
+.header-box {
+  position: relative; z-index: 10; text-align: center; width: 92%; max-width: 420px; margin-top: -2px;
+}
+.featured-name {
+  font-size: 42px; font-weight: 700; line-height: 1.2; color: #fff6db;
+  text-shadow: 0 0 18px rgba(245, 195, 80, 0.85), 0 3px 10px rgba(0,0,0,0.7);
+}
+.featured-meaning {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11.5px; color: #b8dce3; margin-top: 2px; min-height: 16px;
+}
+.wheel-wrapper {
+  position: relative; z-index: 10;
+  width: 344px; height: 344px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ring-border {
+  position: absolute; border-radius: 50%;
+  border: 2px solid #c99638;
+  box-shadow: inset 0 0 14px rgba(40, 30, 10, 0.25), 0 0 12px rgba(235, 190, 95, 0.22);
+  pointer-events: none;
+}
+.rb-outer { width: 340px; height: 340px; background: radial-gradient(circle, #f6e3b4 68%, #e3c47d 100%); }
+.rb-mid { width: 256px; height: 256px; background: radial-gradient(circle, #cde8df 66%, #9ecbc0 100%); }
+.rb-inner { width: 174px; height: 174px; background: radial-gradient(circle, #cfe2f3 64%, #9ec1e3 100%); }
+.rb-center {
+  width: 82px; height: 82px;
+  background: radial-gradient(circle, #1c4c59 0%, #0b2229 100%);
+  border: 2.5px solid #d49b35;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.45);
+  z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.center-num { font-family: system-ui, sans-serif; font-size: 22px; font-weight: 700; color: #ffe08a; line-height: 1; }
+.center-lbl { font-family: system-ui, sans-serif; font-size: 9.5px; color: #b8dce3; margin-top: 2px; }
+.clock-hand {
+  position: absolute; bottom: 50%; left: 50%;
+  width: 3.5px; height: 158px; margin-left: -1.75px;
+  background: linear-gradient(180deg, #9c5b0c 0%, #d49128 65%, rgba(212,145,40,0.2) 100%);
+  transform-origin: bottom center; border-radius: 4px;
+  box-shadow: 0 0 8px rgba(156, 91, 12, 0.65);
+  z-index: 5; pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s ease;
+}
+.name-node {
+  position: absolute;
+  width: 44px; height: 21px; margin-left: -22px; margin-top: -10.5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #111111;
+  text-align: center; cursor: pointer; z-index: 7;
+  transition: background 0.3s ease, color 0.3s ease;
+  white-space: nowrap; border-radius: 9px;
+}
+.name-node.ring-mid { font-size: 10.5px; }
+.name-node.ring-inner { font-size: 9.8px; }
+.name-node.visited {
+  color: #fff8dc;
+  background: linear-gradient(135deg, #d99b26 0%, #b87b14 100%);
+  border: 1px solid #ffe48f;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.55);
+  box-shadow: 0 1px 5px rgba(184, 123, 20, 0.55);
+}
+.name-node.current {
+  color: #2b1800;
+  background: radial-gradient(circle, #fff099 0%, #e6a422 100%);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 14px rgba(230, 164, 34, 0.95);
+  z-index: 9;
+}
+@keyframes spinWheel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes counterSpin { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+#namesContainer.spinning { animation: spinWheel 90s linear infinite; }
+#namesContainer.spinning .name-node { animation: counterSpin 90s linear infinite; }
+.sidebar-overlay {
+  position: fixed; inset: 0; background: rgba(4, 14, 18, 0.68);
+  backdrop-filter: blur(3px); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+.sidebar {
+  position: fixed; top: 0; right: -295px; width: 280px; height: 100%;
+  background: linear-gradient(180deg, #12333d 0%, #091c22 100%);
+  border-left: 1.5px solid rgba(235, 190, 95, 0.45); box-shadow: -8px 0 25px rgba(0,0,0,0.7);
+  z-index: 50; transition: right 0.32s ease; display: flex; flex-direction: column; padding: 14px 12px;
+}
+.sidebar.open { right: 0; }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.sidebar-title { font-size: 16px; font-weight: 700; color: #ffe08a; }
+.close-btn { background: rgba(255,255,255,0.14); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+.search-box {
+  width: 100%; padding: 8px 12px; margin-bottom: 10px; border-radius: 12px;
+  border: 1px solid rgba(235, 190, 95, 0.45); background: rgba(0,0,0,0.35);
+  color: #fff; font-family: system-ui, sans-serif; font-size: 13px; outline: none;
+  user-select: text; -webkit-user-select: text;
+}
+.sidebar-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-left: 4px; }
+.side-item {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 8px 12px; text-align: right; color: #f5ebd6; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; font-size: 15px;
+}
+.side-item.visited-side { background: rgba(217, 155, 38, 0.25); border-color: #e5b34b; color: #ffe699; }
+.side-num { font-family: system-ui, sans-serif; font-size: 11px; background: rgba(0,0,0,0.4); padding: 2px 7px; border-radius: 8px; color: #ffd275; }
+.signature-box {
+  position: relative; z-index: 10; width: 86%; max-width: 340px;
+  background: linear-gradient(90deg, rgba(16,44,54,0.88) 0%, rgba(28,68,80,0.95) 50%, rgba(16,44,54,0.88) 100%);
+  border: 1.5px solid #e5b34b; border-radius: 14px; padding: 5px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+}
+.signature-input {
+  width: 100%; background: transparent; border: none; outline: none;
+  color: #ffe8a3; font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 18px; font-weight: 700; text-align: center;
+  user-select: text; -webkit-user-select: text;
+}
+.edit-icon { font-size: 14px; color: #e5b34b; pointer-events: none; }
+.controls { position: relative; z-index: 10; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 0 6px; }
+.ctrl-btn {
+  font-family: system-ui, sans-serif; background: rgba(14, 38, 46, 0.88);
+  border: 1px solid rgba(235, 190, 95, 0.45); color: #f7e6bd;
+  padding: 6px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.ctrl-btn.active { background: #d4962a; color: #102026; border-color: #ffe699; }
+.share-modal {
+  position: fixed; inset: 0; background: rgba(4, 14, 18, 0.78);
+  backdrop-filter: blur(5px); z-index: 60;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.share-modal.open { display: flex; }
+.share-card {
+  width: 100%; max-width: 350px;
+  background: linear-gradient(180deg, #163b47 0%, #0b2129 100%);
+  border: 1.5px solid #e5b34b; border-radius: 20px; padding: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.75); text-align: center;
+}
+.share-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.share-title { font-size: 16px; font-weight: 700; color: #ffe08a; }
+.share-preview {
+  background: rgba(0,0,0,0.32); border: 1px dashed rgba(235,190,95,0.45);
+  border-radius: 12px; padding: 10px; margin-bottom: 10px;
+}
+.sp-icon {
+  width: 42px; height: 42px; margin: 0 auto 4px;
+  border-radius: 50%; background: #0d2630; border: 2px solid #e5b34b;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #ffe08a;
+}
+.sp-name { font-size: 19px; font-weight: 700; color: #ffe8a3; margin-bottom: 3px; }
+.sp-meaning { font-family: system-ui, sans-serif; font-size: 11.5px; color: #cbe6ec; line-height: 1.45; }
+.sp-author { font-size: 13px; color: #e5b34b; margin-top: 4px; }
+.url-warning {
+  font-family: system-ui, sans-serif; font-size: 11px; color: #ffd275;
+  background: rgba(212, 150, 42, 0.18); border: 1px solid rgba(235,190,95,0.4);
+  border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.45; display: none;
+}
+.share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: system-ui, sans-serif; }
+.sh-btn {
+  border: none; border-radius: 12px; padding: 10px 8px; font-size: 12px;
+  font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.sh-file { background: #4ea878; color: #fff; grid-column: span 2; font-size: 13px; }
+.sh-wa { background: #25d366; color: #062411; }
+.sh-tg { background: #2aabee; color: #051e2b; }
+.sh-copy { background: #e5b34b; color: #1f1402; grid-column: span 2; }
+.copy-toast {
+  font-family: system-ui, sans-serif; font-size: 11.5px; color: #8ef5b5;
+  margin-top: 8px; min-height: 16px; opacity: 0; transition: opacity 0.25s;
+}
+</style>
+</head>
+<body>
+  <div class="light-rays"></div>
+
+  <div class="top-nav">
+    <button class="menu-btn" id="openMenuBtn">☰ الأسماء (99)</button>
+    <div class="top-subtitle">أسماء الله الحسنى</div>
+    <button class="reset-gold-btn" id="resetGoldBtn">🔄 تصفير</button>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">✨ قائمة أسماء الله الحسنى</span>
+      <button class="close-btn" id="closeMenuBtn">✕</button>
+    </div>
+    <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم (مثال: الرزاق)...">
+    <div class="sidebar-list" id="sidebarList"></div>
+  </aside>
+
+  <div class="header-box">
+    <div class="featured-name" id="featuredName">اللَّهُ</div>
+    <div class="featured-meaning" id="featuredMeaning">الاسم الأعظم الجامع لجميع صفات الكمال والجلال</div>
+  </div>
+
+  <div class="wheel-wrapper" id="wheelWrapper">
+    <div class="ring-border rb-outer"></div>
+    <div class="ring-border rb-mid"></div>
+    <div class="ring-border rb-inner"></div>
+    <div class="clock-hand" id="clockHand"></div>
+    <div id="namesContainer" style="position:absolute; inset:0;"></div>
+    <div class="ring-border rb-center" id="nextBtn" style="cursor:pointer; pointer-events:auto;">
+      <div class="center-num" id="centerNum">1</div>
+      <div class="center-lbl">من 99</div>
+    </div>
+  </div>
+
+  <div class="signature-box">
+    <span class="edit-icon">✍️</span>
+    <input type="text" id="userNameInput" class="signature-input" placeholder="اكتب اسمك هنا..." value="إعداد وتصميم / جمال طه">
+    <span class="edit-icon">✨</span>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn active" id="autoBtn">⏸ إيقاف تلقائي</button>
+    <button class="ctrl-btn active" id="spinBtn">🔄 إيقاف الدوران</button>
+    <button class="ctrl-btn" id="soundBtn">🔊 صوت الرجل: يعمل</button>
+    <button class="ctrl-btn" id="openShareBtn">📤 مشاركة</button>
+  </div>
+
+  <div class="share-modal" id="shareModal">
+    <div class="share-card">
+      <div class="share-header">
+        <span class="share-title">📤 إرسال ومشاركة التطبيق</span>
+        <button class="close-btn" id="closeShareBtn">✕</button>
+      </div>
+      <div class="share-preview">
+        <div class="sp-icon">ﷲ</div>
+        <div class="sp-name">تطبيق أسماء الله الحسنى التفاعلي</div>
+        <div class="sp-meaning">تعرّف على أسماء الله الحسنى الـ 99 ومعانيها في تصميم دائري تفاعلي مع عقرب الساعة والنطق الصوتي الواضح.</div>
+        <div class="sp-author" id="sharePreviewAuthor"></div>
+      </div>
+      <div class="url-warning" id="urlWarning">
+        💡 التطبيق يعمل حالياً من ذاكرة هاتفك؛ استخدم زر <b>"إرسال ملف التطبيق"</b> بالأسفل لإرسال التطبيق نفسه لصديقك، أو ارفعه على الإنترنت ليصبح برابط عام.
+      </div>
+      <div class="share-actions">
+        <button class="sh-btn sh-file" id="shareFileBtn">📦 إرسال ملف التطبيق نفسه (HTML)</button>
+        <button class="sh-btn sh-wa" id="shareWaBtn">💬 واتساب</button>
+        <button class="sh-btn sh-tg" id="shareTgBtn">✈️ تيليجرام</button>
+        <button class="sh-btn sh-copy" id="copyTextBtn">📋 نسخ نص الدعوة</button>
+      </div>
+      <div class="copy-toast" id="copyToast">✅ تم التنفيذ بنجاح</div>
+    </div>
+  </div>
+
+<script>
+const asmaAllah = new Array(
+  { n: "اللَّهُ", m: "الاسم الأعظم الجامع لجميع صفات الكمال والجلال" },
+  { n: "الرَّحْمَنُ", m: "ذو الرحمة الواسعة التي شملت جميع الخلائق" },
+  { n: "الرَّحِيمُ", m: "المتفضل بالرحمة الخاصة على عباده المؤمنين" },
+  { n: "الْمَلِكُ", m: "المتصرف في ملكه كيف يشاء بلا منازع" },
+  { n: "الْقُدُّوسُ", m: "المنزه عن كل نقص وعيب" },
+  { n: "السَّلَامُ", m: "السالم من كل عيب ومانح الأمن لعباده" },
+  { n: "الْمُؤْمِنُ", m: "المصدق لرسله والمؤمِّن لعباده من عذابه" },
+  { n: "الْمُهَيْمِنُ", m: "الرقيب الحافظ لكل شيء والشاهد عليه" },
+  { n: "الْعَزِيزُ", m: "الغالب القوي الذي لا يُغلب" },
+  { n: "الْجَبَّارُ", m: "جابر القلوب المنكسرة والقاهر فوق عباده" },
+  { n: "الْمُتَكَبِّرُ", m: "المتعالي عن صفات الخلق ذو الكبرياء والعظمة" },
+  { n: "الْخَالِقُ", m: "الموجد للأشياء من العدم على غير مثال سابق" },
+  { n: "الْبَارِئُ", m: "خالق الخلق بريئاً من التفاوت والنقص" },
+  { n: "الْمُصَوِّرُ", m: "الذي أعطى كل مخلوق صورته وشكله الخاص" },
+  { n: "الْغَفَّارُ", m: "كثير المغفرة والستر لذنوب عباده" },
+  { n: "الْقَهَّارُ", m: "الذي خضعت له الرقاب وذلت له الجبابرة" },
+  { n: "الْوَهَّابُ", m: "كثير العطاء والهبات بلا عوض ولا سؤال" },
+  { n: "الرَّزَّاقُ", m: "المتكفل بأرزاق جميع المخلوقات" },
+  { n: "الْفَتَّاحُ", m: "الذي يفتح أبواب الرحمة والرزق والنصر" },
+  { n: "الْعَلِيمُ", m: "المحيط علمه بكل شيء ظاهراً وباطناً" },
+  { n: "الْقَابِضُ", m: "الذي يقبض الأرواح والأرزاق بحكمته" },
+  { n: "الْبَاسِطُ", m: "الموسع للرزق والرحمة على من يشاء" },
+  { n: "الْخَافِضُ", m: "الذي يخفض الجبارين والمتكبرين" },
+  { n: "الرَّافِعُ", m: "الذي يرفع أولياءه بالطاعة والإيمان" },
+  { n: "الْمُعِزُّ", m: "واهب العزة لمن يشاء من عباده" },
+  { n: "الْمُذِلُّ", m: "الذي يذل من طغى وتكبر عن أمره" },
+  { n: "السَّمِيعُ", m: "الذي وسع سمعه جميع الأصوات" },
+  { n: "الْبَصِيرُ", m: "الذي يرى كل شيء مهما دقّ وصغر" },
+  { n: "الْحَكَمُ", m: "الفاصل بين الحق والباطل بالعدل" },
+  { n: "الْعَدْلُ", m: "المنزه عن الظلم في قضائه وحكمه" },
+  { n: "اللَّطِيفُ", m: "الرفيق بعباده المحسن إليهم من حيث لا يحتسبون" },
+  { n: "الْخَبِيرُ", m: "العالم ببواطن الأمور وخفاياها" },
+  { n: "الْحَلِيمُ", m: "الذي لا يعاجل العصاة بالعقوبة" },
+  { n: "الْعَظِيمُ", m: "البالغ أقصى مراتب العظمة والجلال" },
+  { n: "الْغَفُورُ", m: "الساتر للذنوب المتجاوز عن السيئات" },
+  { n: "الشَّكُورُ", m: "الذي يضاعف الأجر على العمل القليل" },
+  { n: "الْعَلِيُّ", m: "المرتفع فوق خلقه بذاته وقدره" },
+  { n: "الْكَبِيرُ", m: "الأكبر من كل شيء ذاتاً وقدراً" },
+  { n: "الْحَفِيظُ", m: "الحافظ لخلقه وأعمالهم من الضياع" },
+  { n: "الْمُقِيتُ", m: "المتكفل بأقوات الخلق والمقتدر عليهم" },
+  { n: "الْحَسِيبُ", m: "الكافي عباده والمحاسب لهم على أعمالهم" },
+  { n: "الْجَلِيلُ", m: "المتصف بصفات الجلال والعظمة" },
+  { n: "الْكَرِيمُ", m: "كثير الخير والجود والعطاء" },
+  { n: "الرَّقِيبُ", m: "المطلع على ما تكنّه الصدور" },
+  { n: "الْمُجِيبُ", m: "الذي يجيب دعاء السائلين والمضطرين" },
+  { n: "الْوَاسِعُ", m: "الذي وسعت رحمته وعلمه كل شيء" },
+  { n: "الْحَكِيمُ", m: "الذي يضع كل شيء في موضعه الصحيح" },
+  { n: "الْوَدُودُ", m: "المحب لعباده الصالحين والمحبوب في قلوبهم" },
+  { n: "الْمَجِيدُ", m: "الواسع الكرم والرفيع القدر" },
+  { n: "الْبَاعِثُ", m: "الذي يبعث الموتى من القبور للحساب" },
+    { n: "الشَّهِيدُ", m: "الحاضر المطلع على كل شيء" },
+  { n: "الْحَقُّ", m: "الثابت وجوده الذي لا يعتريه زوال" },
+  { n: "الْوَكِيلُ", m: "الكفيل بأرزاق العباد وتدبير أمورهم" },
+  { n: "الْقَوِيُّ", m: "صاحب القدرة التامة الذي لا يعجزه شيء" },
+  { n: "الْمَتِينُ", m: "شديد القوة الذي لا يلحقه تعب" },
+  { n: "الْوَلِيُّ", m: "الناصر والمحب لعباده المؤمنين" },
+  { n: "الْحَمِيدُ", m: "المستحق للحمد والثناء في كل حال" },
+  { n: "الْمُحْصِي", m: "الذي أحصى كل شيء عدداً" },
+  { n: "الْمُبْدِئُ", m: "الذي بدأ خلق الأشياء من العدم" },
+  { n: "الْمُعِيدُ", m: "الذي يعيد الخلق بعد الموت كما بدأهم" },
+  { n: "الْمُحْيِي", m: "واهب الحياة لمن يشاء من خلقه" },
+  { n: "الْمُمِيتُ", m: "مقدّر الموت على كل حي" },
+  { n: "الْحَيُّ", m: "الدائم الباقي الذي لا يموت" },
+  { n: "الْقَيُّومُ", m: "القائم بنفسه المقيم لجميع خلقه" },
+  { n: "الْوَاجِدُ", m: "الغني الذي لا يفتقر إلى شيء" },
+  { n: "الْمَاجِدُ", m: "ذو المجد والشرف والعطاء الواسع" },
+  { n: "الْوَاحِدُ", m: "المتفرد في ذاته وصفاته وأفعاله" },
+  { n: "الصَّمَدُ", m: "المقصود في الحوائج على الدوام" },
+  { n: "الْقَادِرُ", m: "المقتدر على كل شيء بلا عجز" },
+  { n: "الْمُقْتَدِرُ", m: "التام القدرة المنفذ لمشيئته" },
+  { n: "الْمُقَدِّمُ", m: "الذي يقدم من يشاء بفضله وحكمته" },
+  { n: "الْمُؤَخِّرُ", m: "الذي يؤخر من يشاء بحكمته وعدله" },
+  { n: "الْأَوَّلُ", m: "الذي ليس قبله شيء" },
+  { n: "الْآخِرُ", m: "الذي ليس بعده شيء" },
+  { n: "الظَّاهِرُ", m: "العالي فوق كل شيء الظاهر بآياته" },
+  { n: "الْبَاطِنُ", m: "المحتجب عن الأبصار العالم بالأسرار" },
+  { n: "الْوَالِي", m: "المالك للأشياء المتصرف فيها" },
+  { n: "الْمُتَعَالِي", m: "المنزه عن صفات المخلوقين" },
+  { n: "الْبَرُّ", m: "الواسع الإحسان والعطف على عباده" },
+  { n: "التَّوَّابُ", m: "الذي يقبل توبة التائبين ويعفو عنهم" },
+  { n: "الْمُنْتَقِمُ", m: "الذي ينتقم من الطغاة والظالمين بعدله" },
+  { n: "الْعَفُوُّ", m: "الذي يمحو الذنوب ويتجاوز عنها" },
+  { n: "الرَّءُوفُ", m: "شديد الرحمة واللطف بعباده" },
+  { n: "مَالِكُ الْمُلْكِ", m: "المالك لكل ملك في الدنيا والآخرة" },
+  { n: "ذُو الْجَلَالِ وَالْإِكْرَامِ", m: "صاحب العظمة والكبرياء والجود" },
+  { n: "الْمُقْسِطُ", m: "العادل في حكمه المنصف للمظلومين" },
+  { n: "الْجَامِعُ", m: "الذي يجمع الناس ليوم لا ريب فيه" },
+  { n: "الْغَنِيُّ", m: "المستغني عن جميع خلقه" },
+  { n: "الْمُغْنِي", m: "الذي يغني من يشاء من عباده بفضله" },
+  { n: "الْمَانِعُ", m: "الذي يمنع البلاء والضر عمن يشاء" },
+  { n: "الضَّارُّ", m: "المقدر للضر على من يشاء بحكمته" },
+  { n: "النَّافِعُ", m: "الموصل للنفع والخير لمن يشاء" },
+  { n: "النُّورُ", m: "نور السماوات والأرض وهادي القلوب" },
+  { n: "الْهَادِي", m: "المرشد لعباده إلى طريق الحق والصواب" },
+  { n: "الْبَدِيعُ", m: "الخالق على غير مثال سابق" },
+  { n: "الْبَاقِي", m: "الدائم الوجود الذي لا يلحقه فناء" },
+  { n: "الْوَارِثُ", m: "الباقي بعد فناء الخلق وإليه مرجع كل شيء" },
+  { n: "الرَّشِيدُ", m: "المرشد لأهل طاعته الحكيم في تدبيره" },
+  { n: "الصَّبُورُ", m: "الذي لا يعاجل العصاة بالعقوبة" }
+);
+let currentIdx = 0;
+let autoPlay = true;
+let isSpinning = true;
+let soundOn = true;
+let autoTimer = null;
+const nodeEls = new Array();
+
+// رابط أنشودة أسماء الله الحسنى بصوت سامي يوسف (مقسّم لضمان عدم اقتطاع الرابط أثناء النسخ)
+const SAMI_URL_1 = "sami.mp3";
+const SAMI_URL_2 = "https://dn721704.ca.archive.org/0/items/asma-ul-husna-99-nama-allah/asma-ul-husna-99-nama-allah.mp3";
+/*const SAMI_URL_2 = "https://archive.org";*/
+
+const bgNasheed = new Audio(SAMI_URL_1);
+bgNasheed.loop = true;
+
+// التبديل التلقائي للرابط الاحتياطي لسامي يوسف إذا تعذر الأول
+bgNasheed.onerror = () => {
+  if (bgNasheed.src !== SAMI_URL_2) {
+    bgNasheed.src = SAMI_URL_2;
+    if (autoPlay && soundOn) bgNasheed.play().catch(() => {});
+  }
+};
+
+const namesContainer = document.getElementById('namesContainer');
+const clockHand = document.getElementById('clockHand');
+const featuredName = document.getElementById('featuredName');
+const featuredMeaning = document.getElementById('featuredMeaning');
+const centerNum = document.getElementById('centerNum');
+const sidebar = document.getElementById('sidebar');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+const sidebarList = document.getElementById('sidebarList');
+const searchInput = document.getElementById('searchInput');
+const autoBtn = document.getElementById('autoBtn');
+const spinBtn = document.getElementById('spinBtn');
+const soundBtn = document.getElementById('soundBtn');
+
+soundBtn.textContent = '🎵 سامي يوسف: يعمل';
+
+function buildWheel() {
+  const rings = new Array(
+    { count: 45, radius: 148, cls: 'ring-outer', handH: 158 },
+    { count: 33, radius: 107, cls: 'ring-mid', handH: 116 },
+    { count: 21, radius: 64, cls: 'ring-inner', handH: 72 }
+  );
+  let idx = 0;
+  rings.forEach(r => {
+    for (let i = 0; i < r.count; i++) {
+      if (idx >= asmaAllah.length) break;
+      const myIdx = idx;
+      const angleDeg = (i / r.count) * 360 - 90;
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const x = 172 + Math.cos(angleRad) * r.radius;
+      const y = 172 + Math.sin(angleRad) * r.radius;
+
+      const el = document.createElement('div');
+      el.className = 'name-node ' + r.cls;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.textContent = asmaAllah[myIdx].n;
+      el.dataset.deg = (i / r.count) * 360;
+      el.dataset.handH = r.handH;
+      el.onclick = () => {
+        clearTimeout(autoTimer);
+        selectAsma(myIdx);
+        if (autoPlay) startAuto();
+        else speakFallback(asmaAllah[myIdx].n);
+      };
+      namesContainer.appendChild(el);
+      nodeEls.push(el);
+      idx++;
+    }
+  });
+  namesContainer.classList.add('spinning');
+}
+
+function buildSidebar(filter = '') {
+  sidebarList.innerHTML = '';
+  asmaAllah.forEach((item, idx) => {
+    if (filter && !item.n.includes(filter) && !item.m.includes(filter)) return;
+    const div = document.createElement('div');
+    div.className = 'side-item' + (nodeEls[idx] && nodeEls[idx].classList.contains('visited') ? ' visited-side' : '');
+    div.innerHTML = `<span>${item.n}</span><span class="side-num">${idx + 1}</span>`;
+    div.onclick = () => {
+      clearTimeout(autoTimer);
+      selectAsma(idx);
+      sidebar.classList.remove('open');
+      sidebarOverlay.classList.remove('open');
+      if (autoPlay) startAuto();
+    };
+    sidebarList.appendChild(div);
+  });
+}
+
+function getCurrentWheelAngle() {
+  const st = window.getComputedStyle(namesContainer);
+  const tr = st.transform || st.webkitTransform;
+  if (!tr || tr === 'none') return 0;
+  const values = tr.split('(')[1].split(')')[0].split(',');
+  const angle = Math.atan2(parseFloat(values[1]), parseFloat(values[0])) * (180 / Math.PI);
+  return angle < 0 ? angle + 360 : angle;
+}
+
+function updateHandPosition() {
+  if (!nodeEls[currentIdx]) return;
+  const el = nodeEls[currentIdx];
+  const targetDeg = parseFloat(el.dataset.deg) + getCurrentWheelAngle();
+  clockHand.style.transition = 'none';
+  clockHand.style.height = el.dataset.handH + 'px';
+  clockHand.style.transform = `rotate(${targetDeg}deg)`;
+}
+
+setInterval(() => {
+  if (isSpinning) updateHandPosition();
+}, 40);
+
+function speakFallback(text) {
+  if (!soundOn || !('speechSynthesis' in window) || !window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-SA';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function selectAsma(idx) {
+  if (!nodeEls[idx]) idx = 0;
+  nodeEls.forEach(n => n.classList.remove('current'));
+  const el = nodeEls[idx];
+  el.classList.add('visited', 'current');
+  currentIdx = idx;
+
+  featuredName.textContent = asmaAllah[idx].n;
+  featuredMeaning.textContent = asmaAllah[idx].m;
+  centerNum.textContent = idx + 1;
+
+  updateHandPosition();
+}
+
+function getStepDuration() {
+  return 1510; // تطابق تام مع سرعة نطق المنشد للأسماء الـ 99 في التسجيل
+}
+
+function startAuto() {
+  clearTimeout(autoTimer);
+  autoPlay = true;
+  autoBtn.textContent = '⏸ إيقاف تلقائي';
+  autoBtn.classList.add('active');
+  selectAsma(currentIdx);
+  playSamiNasheed();
+  // انتظار 10 ثوانٍ في البداية فقط إذا كان التسجيل في المقدمة (00:00)
+  const initialDelay = (bgNasheed.currentTime < 10) ? 10500 : getStepDuration();
+  autoTimer = setTimeout(runNextAuto, initialDelay);
+}
+
+
+function runNextAuto() {
+  if (!autoPlay) return;
+  const next = (currentIdx + 1) % nodeEls.length;
+  selectAsma(next);
+  if (soundOn && bgNasheed.paused) {
+    speakFallback(asmaAllah[next].n);
+  }
+  autoTimer = setTimeout(runNextAuto, getStepDuration());
+}
+
+function startAuto() {
+  clearTimeout(autoTimer);
+  autoPlay = true;
+  autoBtn.textContent = '⏸ إيقاف تلقائي';
+  autoBtn.classList.add('active');
+  selectAsma(currentIdx);
+
+  if (soundOn) {
+    bgNasheed.play().catch(() => {
+      speakFallback(asmaAllah[currentIdx].n);
+    });
+  }
+  autoTimer = setTimeout(runNextAuto, getStepDuration());
+}
+
+function stopAuto() {
+  clearTimeout(autoTimer);
+  autoPlay = false;
+  bgNasheed.pause();
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  autoBtn.textContent = '▶️ تشغيل تلقائي';
+  autoBtn.classList.remove('active');
+}
+
+autoBtn.onclick = () => autoPlay ? stopAuto() : startAuto();
+
+spinBtn.onclick = () => {
+  isSpinning = !isSpinning;
+  if (isSpinning) {
+    namesContainer.classList.add('spinning');
+    spinBtn.textContent = '🔄 إيقاف الدوران';
+    spinBtn.classList.add('active');
+  } else {
+    namesContainer.classList.remove('spinning');
+    spinBtn.textContent = '⭕ تدوير الحلقات';
+    spinBtn.classList.remove('active');
+    updateHandPosition();
+  }
+};
+
+soundBtn.onclick = () => {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? '🎵 سامي يوسف: يعمل' : '🔇 الصوت: صامت';
+  if (!soundOn) {
+    bgNasheed.pause();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  } else if (autoPlay) {
+    bgNasheed.play().catch(() => {});
+  }
+};
+
+document.getElementById('nextBtn').onclick = () => {
+  clearTimeout(autoTimer);
+  const next = (currentIdx + 1) % nodeEls.length;
+  selectAsma(next);
+  if (autoPlay) startAuto();
+  else if (soundOn && bgNasheed.paused) speakFallback(asmaAllah[next].n);
+};
+
+document.getElementById('resetGoldBtn').onclick = () => {
+  clearTimeout(autoTimer);
+  nodeEls.forEach(n => n.classList.remove('visited', 'current'));
+  bgNasheed.currentTime = 0;
+  selectAsma(0);
+  if (autoPlay) startAuto();
+};
+
+document.getElementById('openMenuBtn').onclick = () => {
+  buildSidebar(searchInput.value.trim());
+  sidebar.classList.add('open');
+  sidebarOverlay.classList.add('open');
+};
+
+document.getElementById('closeMenuBtn').onclick = () => {
+  sidebar.classList.remove('open');
+  sidebarOverlay.classList.remove('open');
+};
+sidebarOverlay.onclick = () => {
+  sidebar.classList.remove('open');
+  sidebarOverlay.classList.remove('open');
+};
+searchInput.oninput = () => buildSidebar(searchInput.value.trim());
+
+const shareModal = document.getElementById('shareModal');
+const userNameInput = document.getElementById('userNameInput');
+document.getElementById('openShareBtn').onclick = () => {
+  document.getElementById('sharePreviewAuthor').textContent = userNameInput.value;
+  if (location.protocol === 'file:') document.getElementById('urlWarning').style.display = 'block';
+  shareModal.classList.add('open');
+};
+document.getElementById('closeShareBtn').onclick = () => shareModal.classList.remove('open');
+
+function getShareMessage() {
+  const link = location.href.startsWith('http') ? `\nرابط التطبيق: ${location.href}` : '';
+  return `✨ تطبيق أسماء الله الحسنى التفاعلي بصوت سامي يوسف (99 اسماً ومعانيها)\n${userNameInput.value}${link}`;
+}
+
+document.getElementById('copyTextBtn').onclick = () => {
+  navigator.clipboard?.writeText(getShareMessage());
+  const t = document.getElementById('copyToast');
+  t.style.opacity = 1;
+  setTimeout(() => t.style.opacity = 0, 2000);
+};
+document.getElementById('shareWaBtn').onclick = () => {
+  window.open('https://wa.me' + encodeURIComponent(getShareMessage()), '_blank');
+};
+document.getElementById('shareTgBtn').onclick = () => {
+  window.open('https://t.me' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent(getShareMessage()), '_blank');
+};
+document.getElementById('shareFileBtn').onclick = async () => {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const file = new File(new Array(html), 'asma-allah-99.html', { type: 'text/html' });
+  if (navigator.share && navigator.canShare && navigator.canShare({ files: new Array(file) })) {
+    await navigator.share({ files: new Array(file), title: 'أسماء الله الحسنى' });
+  } else {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = 'asma-allah-99.html';
+    a.click();
+  }
+};
+
+buildWheel();
+startAuto();
+
+document.body.addEventListener('touchstart', () => {
+  if (autoPlay && soundOn && bgNasheed.paused) {
+    bgNasheed.play().catch(() => {});
+  }
+}, { once: true });
+</script>
+</body>
+</html>
